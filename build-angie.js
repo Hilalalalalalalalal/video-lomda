@@ -13,7 +13,7 @@ const html = `<!doctype html>
 @page{size:210mm 297mm;margin:0}
 html,body{width:210mm;height:297mm;background:var(--night)}
 body{font-family:'Heebo',sans-serif;font-weight:300;color:var(--gold-l);-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.page{position:relative;width:210mm;height:297mm;overflow:hidden;isolation:isolate;padding:14mm 13mm 12mm;display:flex;flex-direction:column;
+.page{position:relative;width:210mm;height:297mm;overflow:hidden;isolation:isolate;padding:9mm 9mm 8mm;display:flex;flex-direction:column;
  background:radial-gradient(ellipse 60% 18% at 50% 0%,rgba(240,205,130,.16),transparent 72%),radial-gradient(ellipse 55% 12% at 50% 100%,rgba(240,205,130,.10),transparent 72%),var(--night)}
 .page::before,.page::after{content:"";position:absolute;pointer-events:none;z-index:5}
 .page::before{inset:4.2mm;border:.7mm solid transparent;border-image:var(--foil) 1}
@@ -26,22 +26,23 @@ body{font-family:'Heebo',sans-serif;font-weight:300;color:var(--gold-l);-webkit-
 .orn i{display:block;height:.25mm;width:30mm;background:linear-gradient(90deg,transparent,var(--gold))}
 .orn i:last-child{background:linear-gradient(270deg,transparent,var(--gold))}
 .orn b{font-weight:300;font-size:4mm;line-height:1}
-header{text-align:center;flex:none;padding:3mm 0 5mm}
-h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:27mm;line-height:1.05;margin-top:1mm;
+header{text-align:center;flex:none;padding:0 0 2.6mm}
+h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:21mm;line-height:1;margin-top:.5mm;
  background:var(--foil-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 4mm rgba(201,161,92,.3))}
-.love{font-size:6.2mm;letter-spacing:.55em;text-transform:uppercase;margin-top:-1mm;padding-left:.55em;
+.love{font-size:4.8mm;letter-spacing:.55em;text-transform:uppercase;margin-top:-1mm;padding-left:.55em;
  background:var(--foil-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;gap:4.5mm}
-.ph{background:var(--foil);padding:.9mm;box-shadow:0 3mm 8mm -3mm rgba(0,0,0,.85),0 0 6mm rgba(201,161,92,.12);min-height:0;display:flex}
-.ph .in{flex:1;min-width:0;min-height:0;background:var(--panel);padding:2mm;display:flex}
+.grid{flex:1;min-height:0;display:flex;flex-direction:column;gap:2.4mm}
+/* שורות מוצדקות: רוחב כל תמונה יחסי ליחס הגובה-רוחב שלה, כך שאין מתיחה וכמעט אין חיתוך */
+.row{display:flex;gap:2.4mm;min-height:0;flex-basis:0}
+.r1{flex-grow:0.60}.r2{flex-grow:0.40}
+.ph{background:var(--foil);padding:.6mm;box-shadow:0 3mm 8mm -3mm rgba(0,0,0,.85),0 0 6mm rgba(201,161,92,.12);min-height:0;min-width:0;display:flex;flex-shrink:1;flex-basis:0}
+.ph .in{flex:1;min-width:0;min-height:0;background:var(--panel);padding:.9mm;display:flex}
 .ph img{flex:1;min-width:0;min-height:0;width:100%;height:100%;object-fit:cover;display:block}
-.p96{grid-column:1;grid-row:1 / 3}
-.couch{grid-column:2;grid-row:1}.couch img{aspect-ratio:16/9;height:auto;flex:none}
-.kiss{grid-column:2;grid-row:2}
-.p96 img{object-position:50% 20%}.kiss img{object-position:40% 40%}
-footer{flex:none;text-align:center;padding-top:5mm}
-footer .from{font-family:'Great Vibes',cursive;font-size:11mm;line-height:1.1;
- background:var(--foil-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-top:2.5mm}
+.p96{flex-grow:0.522}.kiss{flex-grow:0.84}.couch{flex-grow:1.778}.vis{flex-grow:0.95}
+.p96 img{object-position:50% 20%}.kiss img{object-position:40% 40%}.couch img{object-position:52% 35%}.vis img{object-position:50% 40%}
+footer{flex:none;text-align:center;padding-top:2mm}
+footer .from{font-family:'Great Vibes',cursive;font-size:9.5mm;line-height:1.05;
+ background:var(--foil-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-top:1mm}
 </style></head><body>
 <div class="page"><div class="stars"></div>
 <header>
@@ -50,9 +51,14 @@ footer .from{font-family:'Great Vibes',cursive;font-size:11mm;line-height:1.1;
   <div class="love">with Love</div>
 </header>
 <main class="grid">
-  <figure class="ph p96"><div class="in"><img src="angie/birthday96.jpg" alt=""></div></figure>
-  <figure class="ph couch"><div class="in"><img src="angie/couch.jpg" alt=""></div></figure>
-  <figure class="ph kiss"><div class="in"><img src="angie/kiss.jpg" alt=""></div></figure>
+  <div class="row r1">
+    <figure class="ph p96"><div class="in"><img src="angie/hq/birthday96.jpg" alt=""></div></figure>
+    <figure class="ph kiss"><div class="in"><img src="angie/hq/kiss.jpg" alt=""></div></figure>
+  </div>
+  <div class="row r2">
+    <figure class="ph couch"><div class="in"><img src="angie/hq/couch.jpg" alt=""></div></figure>
+    <figure class="ph vis"><div class="in"><img src="angie/hq/viseul.jpg" alt=""></div></figure>
+  </div>
 </main>
 <footer>
   <div class="orn"><i></i><b>✦</b><i></i></div>
@@ -66,11 +72,23 @@ fs.writeFileSync(path.join(ROOT, 'angie-A4.html'), html);
   const url = 'file://' + path.join(ROOT, 'angie-A4.html');
   const p = await b.newPage({ viewport: { width: 794, height: 1123 }, deviceScaleFactor: 300 / 96 });
   await p.goto(url); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(500);
-  const m = await p.evaluate(() => { const g = e => e.getBoundingClientRect(); const q = s => document.querySelector(s);
-    return { page: g(q('.page')).height, grid: [g(q('.grid')).top, g(q('.grid')).bottom], footer: g(q('footer')).top,
-      sc: document.documentElement.scrollHeight, kiss: [g(q('.kiss')).width, g(q('.kiss')).height], c: [g(q('.couch')).width, g(q('.couch')).height] }; });
+  const m = await p.evaluate(() => [...document.images].map(i => { const r = i.getBoundingClientRect();
+    const box = r.width / r.height, nat = i.naturalWidth / i.naturalHeight;
+    return i.getAttribute('src') + ' kept=' + (Math.min(box, nat) / Math.max(box, nat) * 100).toFixed(1) + '% ' + Math.round(r.width) + 'x' + Math.round(r.height); }).concat(['scroll=' + document.documentElement.scrollHeight]));
   console.log(JSON.stringify(m));
   await p.screenshot({ path: path.join(ROOT, 'angie-A4.png'), clip: { x: 0, y: 0, width: 794, height: 1123 } });
   await p.pdf({ path: path.join(ROOT, 'angie-A4.pdf'), width: '210mm', height: '297mm', printBackground: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } });
+  // A3 (297x420mm): same layout scaled by sqrt(2); PNG at 300dpi = 3508x4961
+  const p3 = await b.newPage({ viewport: { width: 794, height: 1123 }, deviceScaleFactor: 3508 / 794 });
+  await p3.goto(url); await p3.evaluate(() => document.fonts.ready); await p3.waitForTimeout(500);
+  await p3.screenshot({ path: path.join(ROOT, 'angie-A3.png'), clip: { x: 0, y: 0, width: 794, height: 1123 } });
+  // PDF A3: a separate page with zoom √2, so the A4 layout fills the A3 sheet exactly
+  const a3 = html.replace('@page{size:210mm 297mm;margin:0}', '@page{size:297mm 420mm;margin:0}')
+    .replace('html,body{width:210mm;height:297mm;', 'html,body{width:297mm;height:420mm;')
+    .replace('</style>', '.page{zoom:1.41421356}</style>');
+  fs.writeFileSync(path.join(ROOT, 'angie-A3.html'), a3);
+  const p4 = await b.newPage({ viewport: { width: 1123, height: 1588 } });
+  await p4.goto('file://' + path.join(ROOT, 'angie-A3.html')); await p4.evaluate(() => document.fonts.ready); await p4.waitForTimeout(500);
+  await p4.pdf({ path: path.join(ROOT, 'angie-A3.pdf'), width: '297mm', height: '420mm', printBackground: true, preferCSSPageSize: true, margin: { top: 0, right: 0, bottom: 0, left: 0 }, pageRanges: '1' });
   await b.close();
 })();
