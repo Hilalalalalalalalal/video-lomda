@@ -55,42 +55,42 @@ const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const $=id=>document.getElementById(id);
 const TXT='יצירת מצגת';
 const cards=[...document.querySelectorAll('.tc')];
-window.render=function(t){
+window.render=function(T){const t=T; const d=T*0.6;
   // aurora drift
-  $('a1').style.transform=`translate(${-40*t}px,${30*t}px) scale(${1+.05*t})`;
-  $('a2').style.transform=`translate(${35*t}px,${-25*t}px)`;
-  $('a3').style.transform=`translate(${-30*t}px,${-20*t}px) scale(${1+.06*t})`;
+  $('a1').style.transform=`translate(${-40*d}px,${30*d}px) scale(${1+.05*d})`;
+  $('a2').style.transform=`translate(${35*d}px,${-25*d}px)`;
+  $('a3').style.transform=`translate(${-30*d}px,${-20*d}px) scale(${1+.06*d})`;
   // shot 1: headline + typing
-  const h1in=crit(t-0.0,18), out1=crit(t-0.86,20);
+  const h1in=crit(t-0.0,18), out1=crit(t-1.30,20);
   $('h1').style.opacity=cl(h1in)*(1-out1);
   $('h1').style.transform=`translateY(${(1-h1in)*40 - out1*120}px)`;
-  const n=Math.floor(cl((t-0.14)/0.5)*TXT.length);
+  const n=Math.floor(cl((t-0.20)/0.8)*TXT.length);
   $('typed').textContent=TXT.slice(0,n);
-  $('caret').style.opacity=(t<0.8||Math.floor(t*4)%2===0)?1:0;
+  $('caret').style.opacity=(t<1.2||Math.floor(t*4)%2===0)?1:0;
   const ib=spring(t-0.02,20,.7);
   // input rises to top in shot 2
-  const up=crit(t-0.84,17);
-  $('inp').style.opacity=cl(ib)*(1-crit(t-1.84,22));
+  const up=crit(t-1.28,17);
+  $('inp').style.opacity=cl(ib)*(1-crit(t-3.05,22));
   $('inp').style.transform=`translateY(${(1-ib)*50 - up*370}px) scale(${1-up*.22})`;
   // shot 2: header + cards
-  const h2=crit(t-0.92,18);
-  const out2=crit(t-1.84,20);
+  const h2=crit(t-1.36,18);
+  const out2=crit(t-3.05,20);
   $('h2').style.opacity=h2*(1-out2);
   $('h2').style.transform=`translateY(${(1-h2)*30}px)`;
   cards.forEach((c,i)=>{
-    const s=spring(t-(0.98+i*0.08),24,.5);
-    c.style.opacity=cl((t-(0.98+i*0.08))*8)*(1-out2);
+    const s=spring(t-(1.42+i*0.12),24,.5);
+    c.style.opacity=cl((t-(1.42+i*0.12))*8)*(1-out2);
     c.style.transform=`translateY(${(1-s)*90 + out2*-40}px) scale(${(0.86+0.14*s)*(1-out2*.12)})`;
   });
   // shot 3: logo slam
-  const L=spring(t-2.02,20,.45);
-  $('logo').style.opacity=cl((t-2.02)*9);
+  const L=spring(t-3.22,20,.45);
+  $('logo').style.opacity=cl((t-3.22)*9);
   $('logo').style.transform=`scale(${1.6-0.6*L})`;
-  $('logo').style.backgroundPosition=`${100-cl((t-2.0)/1.0)*100}% 0`;
-  const s1=crit(t-2.22,16), s2=crit(t-2.34,16);
+  $('logo').style.backgroundPosition=`${100-cl((t-3.2)/1.8)*100}% 0`;
+  const s1=crit(t-3.42,16), s2=crit(t-3.56,16);
   $('sub').style.opacity=s1; $('sub').style.transform=`translateY(${(1-s1)*36}px)`;
   $('sub2').style.opacity=s2; $('sub2').style.transform=`translateY(${(1-s2)*30}px)`;
-  $('flash').style.opacity=cl(1-(t-2.02)/0.22)*(t>=2.02?0.35:0);
+  $('flash').style.opacity=cl(1-(t-3.22)/0.22)*(t>=3.22?0.35:0);
 };
 window.render(0);
 </script>
