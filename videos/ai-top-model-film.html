@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Heebo;font-weight:100 900;src:url(node_modules/@fontsource-variable/heebo/files/heebo-hebrew-wght-normal.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+FB1D-FB4F}
+@font-face{font-family:Heebo;font-weight:100 900;src:url(node_modules/@fontsource-variable/heebo/files/heebo-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;src:url(node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-italic.woff2) format('woff2')}
+:root{--lav:#B9B6F2;--holo:linear-gradient(100deg,#2FD3E8,#4BE08A 22%,#FFC94A 42%,#FF8A3D 60%,#F04FA8 80%,#8C5BFF)}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#0B0053}
+#st{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:Heebo,sans-serif;color:#fff;
+ background:radial-gradient(80% 40% at 75% 6%,#4B51C3 0%,#2A2A9A 24%,#181169 50%,#0B0053 80%) #0B0053}
+.au{position:absolute;border-radius:50%;filter:blur(110px);opacity:.34}
+#a1{width:620px;height:620px;background:#2FD3E8;top:-160px;right:-120px}
+#a2{width:560px;height:560px;background:#F04FA8;top:560px;left:-200px}
+#a3{width:500px;height:500px;background:#FFC94A;bottom:-200px;right:200px}
+.abs{position:absolute;left:0;right:0;text-align:center;will-change:transform,opacity}
+#h1{top:440px;font-weight:800;font-size:112px;letter-spacing:-.01em}
+#inp{position:absolute;left:110px;right:110px;top:630px;height:150px;border-radius:40px;background:#0B0053cc;border:3px solid #B9B6F2aa;
+ box-shadow:0 0 50px #8C5BFF55;display:flex;align-items:center;padding:0 54px;font-size:76px;font-weight:500;transform-origin:50% 0}
+#caret{display:inline-block;width:6px;height:80px;background:#fff;margin-inline-start:8px;vertical-align:middle}
+#h2{top:560px;font-weight:600;font-size:52px;color:var(--lav)}
+#grid{position:absolute;left:70px;right:70px;top:660px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px}
+.tc{--t:#fff;height:250px;border-radius:34px;padding:34px 40px;background:#0B0053b3;border:3px solid color-mix(in srgb,var(--t) 70%,transparent);
+ box-shadow:0 0 44px color-mix(in srgb,var(--t) 35%,transparent),inset 0 0 40px color-mix(in srgb,var(--t) 14%,transparent);display:flex;flex-direction:column;justify-content:space-between}
+.tn{font-size:46px;font-weight:700;color:var(--t);direction:ltr;text-align:right}
+.tm{font-family:Archivo,sans-serif;font-style:italic;font-weight:800;font-stretch:118%;font-size:60px;line-height:1;color:#fff;direction:ltr;text-align:right;white-space:nowrap}
+#logo{top:545px;white-space:nowrap;font-family:Archivo,sans-serif;font-style:italic;font-weight:800;font-stretch:125%;font-size:94px;letter-spacing:.01em;direction:ltr;
+ background:var(--holo);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 40px #8C5BFF88)}
+#sub{top:720px;font-weight:700;font-size:76px}
+#sub2{top:832px;font-weight:500;font-size:46px;color:var(--lav)}
+#flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,#ffffff 0%,#ffffff00 60%);opacity:0;pointer-events:none}
+</style></head><body>
+<div id="st">
+ <div class="au" id="a1"></div><div class="au" id="a2"></div><div class="au" id="a3"></div>
+ <div class="abs" id="h1">משימה אחת:</div>
+ <div id="inp"><span id="typed"></span><span id="caret"></span></div>
+ <div class="abs" id="h2">המודל המומלץ בכל כלי</div>
+ <div id="grid">
+  <div class="tc" style="--t:#FFC94A"><div class="tn">Copilot</div><div class="tm">Sonnet 5.5</div></div>
+  <div class="tc" style="--t:#4BE08A"><div class="tn">ChatGPT</div><div class="tm">Instant</div></div>
+  <div class="tc" style="--t:#2FD3E8"><div class="tn">Gemini</div><div class="tm">Flash</div></div>
+  <div class="tc" style="--t:#FF8A3D"><div class="tn">Claude</div><div class="tm">Haiku 4.5</div></div>
+ </div>
+ <div class="abs" id="logo">AI TOP MODEL</div>
+ <div class="abs" id="sub">המודל הנכון, בכל כלי.</div>
+ <div class="abs" id="sub2">Copilot · ChatGPT · Gemini · Claude</div>
+ <div id="flash"></div>
+</div>
+<script>
+// closed-form underdamped spring, 0 -> 1
+function spring(x, w=22, z=.55){ if(x<=0) return 0; const wd=w*Math.sqrt(1-z*z);
+  return 1-Math.exp(-z*w*x)*(Math.cos(wd*x)+(z*w/wd)*Math.sin(wd*x)); }
+function crit(x,w=16){ if(x<=0) return 0; return 1-Math.exp(-w*x)*(1+w*x); }
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const $=id=>document.getElementById(id);
+const TXT='יצירת מצגת';
+const cards=[...document.querySelectorAll('.tc')];
+window.render=function(t){
+  // aurora drift
+  $('a1').style.transform=`translate(${-40*t}px,${30*t}px) scale(${1+.05*t})`;
+  $('a2').style.transform=`translate(${35*t}px,${-25*t}px)`;
+  $('a3').style.transform=`translate(${-30*t}px,${-20*t}px) scale(${1+.06*t})`;
+  // shot 1: headline + typing
+  const h1in=crit(t-0.0,18), out1=crit(t-0.86,20);
+  $('h1').style.opacity=cl(h1in)*(1-out1);
+  $('h1').style.transform=`translateY(${(1-h1in)*40 - out1*120}px)`;
+  const n=Math.floor(cl((t-0.14)/0.5)*TXT.length);
+  $('typed').textContent=TXT.slice(0,n);
+  $('caret').style.opacity=(t<0.8||Math.floor(t*4)%2===0)?1:0;
+  const ib=spring(t-0.02,20,.7);
+  // input rises to top in shot 2
+  const up=crit(t-0.84,17);
+  $('inp').style.opacity=cl(ib)*(1-crit(t-1.84,22));
+  $('inp').style.transform=`translateY(${(1-ib)*50 - up*370}px) scale(${1-up*.22})`;
+  // shot 2: header + cards
+  const h2=crit(t-0.92,18);
+  const out2=crit(t-1.84,20);
+  $('h2').style.opacity=h2*(1-out2);
+  $('h2').style.transform=`translateY(${(1-h2)*30}px)`;
+  cards.forEach((c,i)=>{
+    const s=spring(t-(0.98+i*0.08),24,.5);
+    c.style.opacity=cl((t-(0.98+i*0.08))*8)*(1-out2);
+    c.style.transform=`translateY(${(1-s)*90 + out2*-40}px) scale(${(0.86+0.14*s)*(1-out2*.12)})`;
+  });
+  // shot 3: logo slam
+  const L=spring(t-2.02,20,.45);
+  $('logo').style.opacity=cl((t-2.02)*9);
+  $('logo').style.transform=`scale(${1.6-0.6*L})`;
+  $('logo').style.backgroundPosition=`${100-cl((t-2.0)/1.0)*100}% 0`;
+  const s1=crit(t-2.22,16), s2=crit(t-2.34,16);
+  $('sub').style.opacity=s1; $('sub').style.transform=`translateY(${(1-s1)*36}px)`;
+  $('sub2').style.opacity=s2; $('sub2').style.transform=`translateY(${(1-s2)*30}px)`;
+  $('flash').style.opacity=cl(1-(t-2.02)/0.22)*(t>=2.02?0.35:0);
+};
+window.render(0);
+</script>
+</body></html>
